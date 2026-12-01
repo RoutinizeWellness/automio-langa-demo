@@ -96,3 +96,32 @@ code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font
  .kv{grid-template-columns:100px 1fr}.cmp{grid-template-columns:1fr}.cmp .ar2{display:none}
  .field{grid-template-columns:1fr}.dr{padding:18px 16px}
 }
+
+/* v3 rediseño */
+:root{--bg:#f6f5f2;--line:#e8e6e0;--line2:#f0eee9;--r:18px;--sh:0 1px 0 rgba(20,24,31,.03),0 8px 24px -12px rgba(20,24,31,.12)}
+body{font-family:"DM Sans","Inter",-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg)}
+aside{background:#fff;color:var(--ink2);border-right:1px solid var(--line)}
+.brand{border-bottom:0;padding:6px 10px 18px}.brand img{display:none}.brand .lgo{display:block;background:var(--navy);border-radius:12px;padding:11px 14px;border-bottom:3px solid var(--amb)}.brand .lgo img{display:block;height:20px}.brand small{color:var(--mut);margin-top:10px}
+nav a{color:var(--ink2);border-radius:12px;padding:10px 12px;font-weight:500}nav a:hover{background:#f3f2ee}nav a.on{background:var(--navy);color:#fff}nav a.on:before{display:none}nav a .n{background:var(--amb);color:#1b2350}
+.me{border-top:1px solid var(--line)}.me b{color:var(--ink)}.me button{color:var(--mut)}
+.top{background:rgba(246,245,242,.9);backdrop-filter:blur(8px);border-bottom:0;padding:22px 32px 6px}.top h1{font-size:26px;font-weight:700;letter-spacing:-.02em}
+.banner{display:none}.page{padding:14px 32px 90px}
+.badge{background:#fff;border:1px solid var(--line);color:var(--ink2)}.badge:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--amb)}.badge.ok:before{background:var(--ok)}
+.card{box-shadow:var(--sh);border-color:var(--line)}
+.hero{background:var(--navy);color:#fff;border-radius:22px;padding:26px 28px;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(244,169,0,.16)}
+.hero h2{margin:0 0 6px;font-size:24px;letter-spacing:-.02em;font-weight:700;max-width:560px;line-height:1.2}.hero p{margin:0;color:#c9d3f3;max-width:520px}
+.hero .btn{background:var(--amb);border-color:var(--amb);color:#1b2350;padding:11px 20px;font-size:14px;position:relative;z-index:1;border-radius:12px}
+.stat{display:flex;gap:14px;align-items:center;cursor:pointer}.stat .big{font-size:34px;font-weight:700;letter-spacing:-.03em;line-height:1}.stat .lb{color:var(--mut);font-size:13px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.todo{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line2)}.todo:last-child{border:0}.todo .c{width:38px;height:38px;border-radius:12px;background:#eef1fb;color:var(--navy);display:grid;place-items:center;font-weight:700;flex:none}.todo .c.z{background:#f0eee9;color:var(--mut)}
+.todo b{display:block}.todo span.s{color:var(--mut);font-size:13px}
+.gauge{position:relative;width:200px;height:200px;flex:none}.gauge .t{position:absolute;inset:0;display:grid;place-items:center;text-align:center}.gauge .t b{font-size:42px;letter-spacing:-.03em;line-height:1}.gauge .t span{display:block;color:var(--mut);font-size:12.5px;margin-top:4px}
+.leg{display:grid;gap:12px;flex:1;min-width:220px}.leg div{display:flex;align-items:center;gap:10px}.leg b{margin-left:auto;font-size:18px}
+.rank{display:grid;grid-template-columns:28px 1.2fr 3fr 56px;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line2)}.rank:last-child{border:0}.rank .no{width:26px;height:26px;border-radius:8px;background:#f0eee9;color:var(--ink2);font-weight:700;font-size:12px;display:grid;place-items:center}
+.rank .pc{text-align:right;font-weight:700;font-size:16px}.rank small{display:block;color:var(--mut)}
+.pbar{height:10px;border-radius:6px;background:#efeee9;overflow:hidden;display:flex;gap:2px}.pbar i{display:block;height:100%}
+.tabs{background:#ebe9e3}.tw{border-radius:18px}th{background:#fff;text-transform:none;letter-spacing:0;font-size:12.5px}
+.tag{font-weight:600}.tag:before{display:none}.btn{border-radius:10px}
+details.adv{margin-top:12px;color:var(--mut);font-size:12.5px}details.adv summary{cursor:pointer}
+@media(max-width:760px){.top{padding:14px 14px 4px}.top h1{font-size:22px}.page{padding:10px 12px 96px}.hero{padding:20px}.hero h2{font-size:20px}.rank{grid-template-columns:24px 1fr 56px}.rank .pbar{grid-column:2/4;grid-row:2}.rank .pc{grid-column:3;grid-row:1;white-space:nowrap}.gauge{width:160px;height:160px;margin:0 auto}.tbar{background:rgba(255,255,255,.94);backdrop-filter:blur(8px)}}
