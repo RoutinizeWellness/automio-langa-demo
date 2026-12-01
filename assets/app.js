@@ -56,7 +56,7 @@ function earlyDays(o){if(o.svc)return 0;const b=o.prom0||o.prom,e=o.rec||(o.conf
 const isEarly=o=>!o.rec&&earlyDays(o)>0;
 const needConf=o=>!o.svc&&!o.rec&&!o.conf;
 function pushExt(o,k,old,nw,how,who,role,note,extra){const e=Object.assign({id:"E-"+String(S.xn++).padStart(3,"0"),oid:o.id,k,old,nw,who,role,how,ts:stamp(),note:note||"",seen:{}},extra||{});if(role&&role!=="sistema")e.seen[role]=true;S.ext.unshift(e);S.ext=S.ext.slice(0,200);o.ev.push([HOY,k==="adelanto"?`${who} adelanta la entrega ${e.d} d: ${old} → ${nw}`:`${who} cambió ${KX[k]}: ${old} → ${nw} (${how})`])}
-function sysEarly(o,e0){const e=earlyDays(o);if(e>e0)pushExt(o,"adelanto",fd(o.prom0||o.prom),fd(o.rec||(o.conf&&o.conf<o.prom?o.conf:o.prom)),"Confirmación del proveedor",SP(o.s).n,"sistema","",{d:e})}
+function sysEarly(o,e0){const e=earlyDays(o);if(e>e0)pushExt(o,"adelanto",fd(o.prom0||o.prom),fd(o.rec||(o.conf&&o.conf<o.prom?o.conf:o.prom)),"Fecha anunciada",SP(o.s).n,"sistema","",{d:e})}
 const unseen=()=>S.ext.filter(e=>!e.seen[S.role]&&e.role!==S.role);
 const extTxt=e=>e.k==="adelanto"?`${e.who} entrega ${e.d} ${e.d>1?"días":"día"} antes de lo pedido`:`${e.who} ha cambiado el ${KX[e.k]}`;
 const PAL=["#213A8F","#3C93CE","#b4691a","#18794e","#7a3fa0","#b42318","#0f766e","#8a5a00"];
@@ -250,7 +250,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();closeD
 render();
 
 function bodyAsk(k,ids){const ls=ids.map(O),s=SP(k);
- let t=`Buenos días${s.c&&s.c!=="Equipo de pedidos"?", "+s.c:""}:\n\nTodavía no tenemos vuestra confirmación de ${ls.length>1?"los siguientes pedidos":"el siguiente pedido"}:\n\n`;
+ let t=`Buenos días${s.c&&s.c!=="Equipo de pedidos"?", "+s.c:""}:\n\nTodavía no tenemos vuestra confirmación ${ls.length>1?"de los siguientes pedidos":"del siguiente pedido"}:\n\n`;
  ls.forEach(o=>{t+=`- ${o.id} · ${o.it} · ${o.q} uds · ${eur(o.p)}/ud · fecha pedida ${fd(o.prom0||o.prom)}\n`});
  return t+`\n¿Podéis confirmarnos por escrito la fecha de entrega y el precio${ls.length>1?" de cada línea":""}?\n\nGracias,\nCompras · Langa Industrial`}
 function openAsk(k,only){if(!can("recl")){toast("Solo Compras pide confirmaciones");return}const ls=only?only.map(O):S.o.filter(o=>needConf(o)&&o.s===k),ids=ls.map(o=>o.id);
